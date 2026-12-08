@@ -55,6 +55,16 @@ function hitungTotal($mtk, $bhs, $ipa) {
 function cekKelulusan($rataRata) {
     return ($rataRata >= 70) ? 'Lulus' : 'Tidak Lulus';
 }
+
+// Menghitung nilai rata-rata tertinggi dan terendah dari seluruh siswa
+$semuaRataRata = [];
+foreach ($_SESSION['siswa'] as $data) {
+    $semuaRataRata[] = hitungRataRata($data['matematika'], $data['bahasa'], $data['ipa']);
+}
+
+// Mengambil nilai max dan min dari array rata-rata
+$nilaiTertinggi = !empty($semuaRataRata) ? max($semuaRataRata) : 0;
+$nilaiTerendah = !empty($semuaRataRata) ? min($semuaRataRata) : 0;
 ?>
 
 <!DOCTYPE html>
@@ -85,6 +95,10 @@ function cekKelulusan($rataRata) {
         .btn-hapus { background: #dc3545; }
         .lulus { color: green; font-weight: bold; }
         .tidak-lulus { color: red; font-weight: bold; }
+        
+        /* Styling kotak statistik */
+        .statistik { margin-top: 15px; padding: 10px; background: #e9ecef; border-left: 4px solid #007bff; }
+        .statistik p { margin: 5px 0; font-weight: bold; }
     </style>
 </head>
 <body>
@@ -166,6 +180,12 @@ function cekKelulusan($rataRata) {
             <?php endforeach; ?>
         </tbody>
     </table>
+
+    <!-- Bagian Nilai Rata-rata Tertinggi dan Terendah -->
+    <div class="statistik">
+        <p>Nilai Rata-Rata Tertinggi: <?= number_format($nilaiTertinggi, 2); ?></p>
+        <p>Nilai Rata-Rata Terendah: <?= number_format($nilaiTerendah, 2); ?></p>
+    </div>
 </div>
 
 </body>
